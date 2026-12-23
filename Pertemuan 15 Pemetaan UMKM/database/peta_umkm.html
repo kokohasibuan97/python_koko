@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a8a89df4190152bfe3767669d54c0065 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    <div style='position:fixed;bottom:24px;left:12px;z-index:9999;background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.3);font:12px Segoe UI,Arial;max-height:60vh;overflow:auto'><b style='color:#2E2478'>SIP-UMKM Pematangsiantar — 23 UMKM</b><hr style='margin:5px 0'><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#B44DFF;margin-right:6px'></span>Fashion: <b>3</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#19C3FF;margin-right:6px'></span>Jasa: <b>2</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#FF9AD5;margin-right:6px'></span>Kecantikan: <b>2</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#FF7A59;margin-right:6px'></span>Kerajinan Tangan: <b>2</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#FF3D8B;margin-right:6px'></span>Kuliner: <b>5</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#4B5C8A;margin-right:6px'></span>Lainnya: <b>1</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#2F7BFF;margin-right:6px'></span>Perdagangan: <b>2</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#14D6A0;margin-right:6px'></span>Pertanian: <b>2</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#A3E635;margin-right:6px'></span>Peternakan: <b>2</b></div><div><span style='display:inline-block;width:11px;height:11px;border-radius:50%;background:#5B5CFF;margin-right:6px'></span>Teknologi: <b>2</b></div><hr style='margin:5px 0'><b>Per kecamatan</b><div>Siantar Barat: <b>5</b></div><div>Siantar Marihat: <b>3</b></div><div>Siantar Marimbun: <b>2</b></div><div>Siantar Martoba: <b>2</b></div><div>Siantar Selatan: <b>2</b></div><div>Siantar Sitalasari: <b>2</b></div><div>Siantar Timur: <b>3</b></div><div>Siantar Utara: <b>4</b></div></div>
+    
+            <div class="folium-map" id="map_a8a89df4190152bfe3767669d54c0065" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a8a89df4190152bfe3767669d54c0065 = L.map(
+                "map_a8a89df4190152bfe3767669d54c0065",
+                {
+                    center: [2.951708043478261, 99.06577539130436],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "maxBounds": [
+[
+2.88,
+99.0,
+],
+[
+3.02,
+99.14,
+],
+],
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+  "doubleClickZoom": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_a8a89df4190152bfe3767669d54c0065);
+
+            
+
+        
+    
+            var tile_layer_120327d5b76086acc74644d67e59d615 = L.tileLayer(
+                "https://mt0.google.com/vt/lyrs=m\u0026hl=id\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 21,
+  "maxNativeZoom": 21,
+  "noWrap": false,
+  "attribution": "Map data \u0026copy; Google",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_120327d5b76086acc74644d67e59d615.addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var tile_layer_fa9603e302a955bfbecf81329b7e763b = L.tileLayer(
+                "https://mt0.google.com/vt/lyrs=y\u0026hl=id\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 21,
+  "maxNativeZoom": 21,
+  "noWrap": false,
+  "attribution": "Imagery \u0026copy; Google",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_8920c68d86044dbcb6f3a276f78a9dd9 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; OpenStreetMap contributors \u0026copy; CARTO",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_8c5d99d22e6a54768711b4fb29d9834c = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var mouse_position_0c84bffca92e5122d5b665a1fc1c7017 = new L.Control.MousePosition(
+                {
+  "position": "bottomright",
+  "separator": " : ",
+  "emptyString": "Unavailable",
+  "lngFirst": false,
+  "numDigits": 5,
+  "prefix": "Koordinat:",
+}
+            );
+            mouse_position_0c84bffca92e5122d5b665a1fc1c7017.options["latFormatter"] =
+                undefined;
+            mouse_position_0c84bffca92e5122d5b665a1fc1c7017.options["lngFormatter"] =
+                undefined;
+            map_a8a89df4190152bfe3767669d54c0065.addControl(mouse_position_0c84bffca92e5122d5b665a1fc1c7017);
+        
+    
+            var tile_layer_72e29761e9337af2fc28bf59fb1fe537 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_a73c0e58f6b9f04c92b15df74547c500 = new L.Control.MiniMap(
+                tile_layer_72e29761e9337af2fc28bf59fb1fe537,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_a8a89df4190152bfe3767669d54c0065.addControl(mini_map_a73c0e58f6b9f04c92b15df74547c500);
+        
+    
+            var marker_a123f3e8475404244c54ef3d9a1c6388 = L.marker(
+                [2.959285, 99.061834],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_cc28fe232b3453b027866a80a4e30d73 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF3D8B;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_6176ac8720f1239c5306cde847c0ed6b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_12a6a93a980285b5e4249fb65c7878a2 = $(`<div id="html_12a6a93a980285b5e4249fb65c7878a2" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF3D8B;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Cilok Pak Andi</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Andi Saragih<br><b>Alamat:</b> Jl. Kartini, Bantan, Siantar Barat<br><b>Kategori:</b> Kuliner<br><b>Kontak:</b> 085678453212<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.959285, 99.061834</div></div></div>`)[0];
+                popup_6176ac8720f1239c5306cde847c0ed6b.setContent(html_12a6a93a980285b5e4249fb65c7878a2);
+            
+        
+
+        marker_a123f3e8475404244c54ef3d9a1c6388.bindPopup(popup_6176ac8720f1239c5306cde847c0ed6b)
+        ;
+
+        
+    
+    
+            marker_a123f3e8475404244c54ef3d9a1c6388.bindTooltip(
+                `<div>
+                     Cilok Pak Andi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a123f3e8475404244c54ef3d9a1c6388.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a123f3e8475404244c54ef3d9a1c6388.setIcon(div_icon_cc28fe232b3453b027866a80a4e30d73);
+            
+    
+            var marker_089371e49ffaa9f24e3a2d7daa91d552 = L.marker(
+                [2.973, 99.062],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_88c28848b98cd82c307834fd183bc5ff = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#B44DFF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_b803c7f37ece170584abf8ba79214525 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_909508dcd61fe78352568de62ae84ae1 = $(`<div id="html_909508dcd61fe78352568de62ae84ae1" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#B44DFF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Konveksi Seragam Martimbang</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Dani Firmansyah<br><b>Alamat:</b> Jl. Contoh No. 22, Martimbang, Martimbang, Siantar Utara<br><b>Kategori:</b> Fashion<br><b>Kontak:</b> 0812-0000-1021<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.973000, 99.062000</div></div></div>`)[0];
+                popup_b803c7f37ece170584abf8ba79214525.setContent(html_909508dcd61fe78352568de62ae84ae1);
+            
+        
+
+        marker_089371e49ffaa9f24e3a2d7daa91d552.bindPopup(popup_b803c7f37ece170584abf8ba79214525)
+        ;
+
+        
+    
+    
+            marker_089371e49ffaa9f24e3a2d7daa91d552.bindTooltip(
+                `<div>
+                     Konveksi Seragam Martimbang
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_089371e49ffaa9f24e3a2d7daa91d552.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_089371e49ffaa9f24e3a2d7daa91d552.setIcon(div_icon_88c28848b98cd82c307834fd183bc5ff);
+            
+    
+            var marker_2d8a7dbb8c7d0c214ecbc9447f7966b7 = L.marker(
+                [2.9315, 99.045],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_24d9455f436f9dfdf876ffea98bcb271 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF3D8B;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_9406dc1e2d52ca6a3421cacd0977e562 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4e4efe522934fd9caeca73f88d120031 = $(`<div id="html_4e4efe522934fd9caeca73f88d120031" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF3D8B;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Dapur Bolu Kak Nia</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Nia Khairani<br><b>Alamat:</b> Jl. Contoh No. 21, Marihat Jaya, Marihat Jaya, Siantar Marihat<br><b>Kategori:</b> Kuliner<br><b>Kontak:</b> 0812-0000-1020<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.931500, 99.045000</div></div></div>`)[0];
+                popup_9406dc1e2d52ca6a3421cacd0977e562.setContent(html_4e4efe522934fd9caeca73f88d120031);
+            
+        
+
+        marker_2d8a7dbb8c7d0c214ecbc9447f7966b7.bindPopup(popup_9406dc1e2d52ca6a3421cacd0977e562)
+        ;
+
+        
+    
+    
+            marker_2d8a7dbb8c7d0c214ecbc9447f7966b7.bindTooltip(
+                `<div>
+                     Dapur Bolu Kak Nia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2d8a7dbb8c7d0c214ecbc9447f7966b7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2d8a7dbb8c7d0c214ecbc9447f7966b7.setIcon(div_icon_24d9455f436f9dfdf876ffea98bcb271);
+            
+    
+            var marker_b297f7ab839659bbdc036e8335a98893 = L.marker(
+                [2.957, 99.057],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_e59f629a0a135a245990ad9bbbf525df = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#4B5C8A;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_c17b33216643f5ec21023060823fc52a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_59b0935818f5136342edb78f0af17878 = $(`<div id="html_59b0935818f5136342edb78f0af17878" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#4B5C8A;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Oleh-Oleh Khas Siantar Corner</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Eka Putra<br><b>Alamat:</b> Jl. Contoh No. 20, Proklamasi, Proklamasi, Siantar Barat<br><b>Kategori:</b> Lainnya<br><b>Kontak:</b> 0812-0000-1019<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.957000, 99.057000</div></div></div>`)[0];
+                popup_c17b33216643f5ec21023060823fc52a.setContent(html_59b0935818f5136342edb78f0af17878);
+            
+        
+
+        marker_b297f7ab839659bbdc036e8335a98893.bindPopup(popup_c17b33216643f5ec21023060823fc52a)
+        ;
+
+        
+    
+    
+            marker_b297f7ab839659bbdc036e8335a98893.bindTooltip(
+                `<div>
+                     Oleh-Oleh Khas Siantar Corner
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b297f7ab839659bbdc036e8335a98893.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b297f7ab839659bbdc036e8335a98893.setIcon(div_icon_e59f629a0a135a245990ad9bbbf525df);
+            
+    
+            var marker_34152f5b11ca04d4291d773e18be30f1 = L.marker(
+                [2.9655, 99.1047],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_7908d1501ea0f8c0db06c49074c77027 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF9AD5;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_9557e407a4f16041a917ac939ff6a40d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bf821a119e2ded9e1f5c7639a266d666 = $(`<div id="html_bf821a119e2ded9e1f5c7639a266d666" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF9AD5;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Racikan Herbal Nusantara</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Putri Girsang<br><b>Alamat:</b> Jl. Contoh No. 19, Tambun Nabolon, Tambun Nabolon, Siantar Martoba<br><b>Kategori:</b> Kecantikan<br><b>Kontak:</b> 0812-0000-1018<br><b>Status:</b> Tidak Aktif<br><b>Koordinat:</b> 2.965500, 99.104700</div></div></div>`)[0];
+                popup_9557e407a4f16041a917ac939ff6a40d.setContent(html_bf821a119e2ded9e1f5c7639a266d666);
+            
+        
+
+        marker_34152f5b11ca04d4291d773e18be30f1.bindPopup(popup_9557e407a4f16041a917ac939ff6a40d)
+        ;
+
+        
+    
+    
+            marker_34152f5b11ca04d4291d773e18be30f1.bindTooltip(
+                `<div>
+                     Racikan Herbal Nusantara
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_34152f5b11ca04d4291d773e18be30f1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_34152f5b11ca04d4291d773e18be30f1.setIcon(div_icon_7908d1501ea0f8c0db06c49074c77027);
+            
+    
+            var marker_4f7a7cbb22b824b5021531a416e66413 = L.marker(
+                [2.941, 99.0527],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_b5327e768771e8fcf05907c9a15f4616 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF9AD5;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_f751b2e0ca318e61606951823f2672e8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3c0853565d4705c410f61f0fbeb60ad1 = $(`<div id="html_3c0853565d4705c410f61f0fbeb60ad1" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF9AD5;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Salon Cantik Alami</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Maya Pasaribu<br><b>Alamat:</b> Jl. Contoh No. 18, Nagahuta, Nagahuta, Siantar Marihat<br><b>Kategori:</b> Kecantikan<br><b>Kontak:</b> 0812-0000-1017<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.941000, 99.052700</div></div></div>`)[0];
+                popup_f751b2e0ca318e61606951823f2672e8.setContent(html_3c0853565d4705c410f61f0fbeb60ad1);
+            
+        
+
+        marker_4f7a7cbb22b824b5021531a416e66413.bindPopup(popup_f751b2e0ca318e61606951823f2672e8)
+        ;
+
+        
+    
+    
+            marker_4f7a7cbb22b824b5021531a416e66413.bindTooltip(
+                `<div>
+                     Salon Cantik Alami
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4f7a7cbb22b824b5021531a416e66413.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4f7a7cbb22b824b5021531a416e66413.setIcon(div_icon_b5327e768771e8fcf05907c9a15f4616);
+            
+    
+            var marker_37867ed816b8e25f8deabba587e54a0f = L.marker(
+                [2.9482, 99.0874],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_e4eee008ccb625096e695b19728b185e = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#5B5CFF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_32274f7ddf979f76e84721c86deec51f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_db01ae870e008c3a9c67f11ed5d84be4 = $(`<div id="html_db01ae870e008c3a9c67f11ed5d84be4" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#5B5CFF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Servis Gadget Siopat Digital</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Rama Putra<br><b>Alamat:</b> Jl. Contoh No. 17, Siopat Suhu, Siopat Suhu, Siantar Martoba<br><b>Kategori:</b> Teknologi<br><b>Kontak:</b> 0812-0000-1016<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.948200, 99.087400</div></div></div>`)[0];
+                popup_32274f7ddf979f76e84721c86deec51f.setContent(html_db01ae870e008c3a9c67f11ed5d84be4);
+            
+        
+
+        marker_37867ed816b8e25f8deabba587e54a0f.bindPopup(popup_32274f7ddf979f76e84721c86deec51f)
+        ;
+
+        
+    
+    
+            marker_37867ed816b8e25f8deabba587e54a0f.bindTooltip(
+                `<div>
+                     Servis Gadget Siopat Digital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_37867ed816b8e25f8deabba587e54a0f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_37867ed816b8e25f8deabba587e54a0f.setIcon(div_icon_e4eee008ccb625096e695b19728b185e);
+            
+    
+            var marker_206f90495787042badcaee5ffd0a1544 = L.marker(
+                [2.9397, 99.0764],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_dc6d7a257e4ea828ed486cfdf74bbe7f = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#5B5CFF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_2d2037bc401e85083906d9f8b9b91adc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9a362ff778661f28e30196f4e30044e2 = $(`<div id="html_9a362ff778661f28e30196f4e30044e2" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#5B5CFF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Pixel Studio Web &amp; Aplikasi</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Bayu Lumbantobing<br><b>Alamat:</b> Jl. Contoh No. 16, Aek Nauli, Aek Nauli, Siantar Selatan<br><b>Kategori:</b> Teknologi<br><b>Kontak:</b> 0812-0000-1015<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.939700, 99.076400</div></div></div>`)[0];
+                popup_2d2037bc401e85083906d9f8b9b91adc.setContent(html_9a362ff778661f28e30196f4e30044e2);
+            
+        
+
+        marker_206f90495787042badcaee5ffd0a1544.bindPopup(popup_2d2037bc401e85083906d9f8b9b91adc)
+        ;
+
+        
+    
+    
+            marker_206f90495787042badcaee5ffd0a1544.bindTooltip(
+                `<div>
+                     Pixel Studio Web & Aplikasi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_206f90495787042badcaee5ffd0a1544.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_206f90495787042badcaee5ffd0a1544.setIcon(div_icon_dc6d7a257e4ea828ed486cfdf74bbe7f);
+            
+    
+            var marker_974019d2efd6aa45dd720b48ad427ee7 = L.marker(
+                [2.9672, 99.0731],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_f79ad66b86a3fdda0e74efa193754400 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#19C3FF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_2e81b0ce37d181513905a57607d0476d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7240b94be48ad6c156b2d7bf983164a1 = $(`<div id="html_7240b94be48ad6c156b2d7bf983164a1" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#19C3FF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Bengkel Motor Jaya Abadi</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Slamet Riyadi<br><b>Alamat:</b> Jl. Contoh No. 15, Bane, Bane, Siantar Timur<br><b>Kategori:</b> Jasa<br><b>Kontak:</b> 0812-0000-1014<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.967200, 99.073100</div></div></div>`)[0];
+                popup_2e81b0ce37d181513905a57607d0476d.setContent(html_7240b94be48ad6c156b2d7bf983164a1);
+            
+        
+
+        marker_974019d2efd6aa45dd720b48ad427ee7.bindPopup(popup_2e81b0ce37d181513905a57607d0476d)
+        ;
+
+        
+    
+    
+            marker_974019d2efd6aa45dd720b48ad427ee7.bindTooltip(
+                `<div>
+                     Bengkel Motor Jaya Abadi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_974019d2efd6aa45dd720b48ad427ee7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_974019d2efd6aa45dd720b48ad427ee7.setIcon(div_icon_f79ad66b86a3fdda0e74efa193754400);
+            
+    
+            var marker_0d07462b053b21c7f4eb2cee10a3d894 = L.marker(
+                [2.9757, 99.0631],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_c625042beb48511805664e87145d4147 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#19C3FF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_5c6e484cc0b572d6c6ee94f8750a3b28 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b54f7ef2018a4985193f0421b036ed63 = $(`<div id="html_b54f7ef2018a4985193f0421b036ed63" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#19C3FF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Laundry Kilat Baringin</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Fajar Nugraha<br><b>Alamat:</b> Jl. Contoh No. 14, Baringin, Baringin, Siantar Utara<br><b>Kategori:</b> Jasa<br><b>Kontak:</b> 0812-0000-1013<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.975700, 99.063100</div></div></div>`)[0];
+                popup_5c6e484cc0b572d6c6ee94f8750a3b28.setContent(html_b54f7ef2018a4985193f0421b036ed63);
+            
+        
+
+        marker_0d07462b053b21c7f4eb2cee10a3d894.bindPopup(popup_5c6e484cc0b572d6c6ee94f8750a3b28)
+        ;
+
+        
+    
+    
+            marker_0d07462b053b21c7f4eb2cee10a3d894.bindTooltip(
+                `<div>
+                     Laundry Kilat Baringin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0d07462b053b21c7f4eb2cee10a3d894.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0d07462b053b21c7f4eb2cee10a3d894.setIcon(div_icon_c625042beb48511805664e87145d4147);
+            
+    
+            var marker_f7678eb6ab2e701ea57d73805e619d54 = L.marker(
+                [2.9499, 99.0578],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_b7246865c944077682a411d77b2865df = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#2F7BFF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_9665814d95f4809f2255b4a6ba34c722 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e6b7dfc2cbaee396226d628a8a0c50e5 = $(`<div id="html_e6b7dfc2cbaee396226d628a8a0c50e5" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#2F7BFF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Grosir Alat Tulis Teladan</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Lina Marpaung<br><b>Alamat:</b> Jl. Contoh No. 13, Teladan, Teladan, Siantar Barat<br><b>Kategori:</b> Perdagangan<br><b>Kontak:</b> 0812-0000-1012<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.949900, 99.057800</div></div></div>`)[0];
+                popup_9665814d95f4809f2255b4a6ba34c722.setContent(html_e6b7dfc2cbaee396226d628a8a0c50e5);
+            
+        
+
+        marker_f7678eb6ab2e701ea57d73805e619d54.bindPopup(popup_9665814d95f4809f2255b4a6ba34c722)
+        ;
+
+        
+    
+    
+            marker_f7678eb6ab2e701ea57d73805e619d54.bindTooltip(
+                `<div>
+                     Grosir Alat Tulis Teladan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f7678eb6ab2e701ea57d73805e619d54.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f7678eb6ab2e701ea57d73805e619d54.setIcon(div_icon_b7246865c944077682a411d77b2865df);
+            
+    
+            var marker_f8f732adcec59d849a405e3f9a29acb3 = L.marker(
+                [2.9634, 99.0538],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_e2802a06f8f79c6e4ed1658d7661dd84 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#2F7BFF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_ab0fb743966df3f693332883dcdd981b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e140e22a489fd9ccf1b28d9cfb1474ce = $(`<div id="html_e140e22a489fd9ccf1b28d9cfb1474ce" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#2F7BFF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Toko Kelontong Horas Jaya</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Mamat Hutagalung<br><b>Alamat:</b> Jl. Contoh No. 12, Bantan, Bantan, Siantar Barat<br><b>Kategori:</b> Perdagangan<br><b>Kontak:</b> 0812-0000-1011<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.963400, 99.053800</div></div></div>`)[0];
+                popup_ab0fb743966df3f693332883dcdd981b.setContent(html_e140e22a489fd9ccf1b28d9cfb1474ce);
+            
+        
+
+        marker_f8f732adcec59d849a405e3f9a29acb3.bindPopup(popup_ab0fb743966df3f693332883dcdd981b)
+        ;
+
+        
+    
+    
+            marker_f8f732adcec59d849a405e3f9a29acb3.bindTooltip(
+                `<div>
+                     Toko Kelontong Horas Jaya
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f8f732adcec59d849a405e3f9a29acb3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f8f732adcec59d849a405e3f9a29acb3.setIcon(div_icon_e2802a06f8f79c6e4ed1658d7661dd84);
+            
+    
+            var marker_4ce2c19eb639ee9cd104c717c0fb19de = L.marker(
+                [2.9289, 99.0465],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_fb05a1ae83bafe2efa942a4f0f0c7b7c = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#A3E635;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_69160476d28288eb0f6921600c2646db = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_40fd76ec5aeae16e7546d957acc7ff77 = $(`<div id="html_40fd76ec5aeae16e7546d957acc7ff77" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#A3E635;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Budidaya Lele Berkah</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Tono Manurung<br><b>Alamat:</b> Jl. Contoh No. 11, Marihat Baru, Marihat Baru, Siantar Marimbun<br><b>Kategori:</b> Peternakan<br><b>Kontak:</b> 0812-0000-1010<br><b>Status:</b> Tidak Aktif<br><b>Koordinat:</b> 2.928900, 99.046500</div></div></div>`)[0];
+                popup_69160476d28288eb0f6921600c2646db.setContent(html_40fd76ec5aeae16e7546d957acc7ff77);
+            
+        
+
+        marker_4ce2c19eb639ee9cd104c717c0fb19de.bindPopup(popup_69160476d28288eb0f6921600c2646db)
+        ;
+
+        
+    
+    
+            marker_4ce2c19eb639ee9cd104c717c0fb19de.bindTooltip(
+                `<div>
+                     Budidaya Lele Berkah
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4ce2c19eb639ee9cd104c717c0fb19de.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4ce2c19eb639ee9cd104c717c0fb19de.setIcon(div_icon_fb05a1ae83bafe2efa942a4f0f0c7b7c);
+            
+    
+            var marker_a830c041d0629098afa5e416efb8052b = L.marker(
+                [2.9404, 99.0845],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_490ebb7c364798eddf4a1d77f6d2c1eb = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#A3E635;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_56baefcbecc54cb81ff946109f67de32 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3a5564f188785dd492bce5a20ef4aad5 = $(`<div id="html_3a5564f188785dd492bce5a20ef4aad5" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#A3E635;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Ternak Ayam Kampung Gurilla</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Dedi Saragih<br><b>Alamat:</b> Jl. Contoh No. 10, Gurilla, Gurilla, Siantar Sitalasari<br><b>Kategori:</b> Peternakan<br><b>Kontak:</b> 0812-0000-1009<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.940400, 99.084500</div></div></div>`)[0];
+                popup_56baefcbecc54cb81ff946109f67de32.setContent(html_3a5564f188785dd492bce5a20ef4aad5);
+            
+        
+
+        marker_a830c041d0629098afa5e416efb8052b.bindPopup(popup_56baefcbecc54cb81ff946109f67de32)
+        ;
+
+        
+    
+    
+            marker_a830c041d0629098afa5e416efb8052b.bindTooltip(
+                `<div>
+                     Ternak Ayam Kampung Gurilla
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a830c041d0629098afa5e416efb8052b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a830c041d0629098afa5e416efb8052b.setIcon(div_icon_490ebb7c364798eddf4a1d77f6d2c1eb);
+            
+    
+            var marker_ed4cf600fbae53e84484c1488ff74cda = L.marker(
+                [2.9276, 99.0882],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_980bdc36ff66ee565e2390b3f6c653a3 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#14D6A0;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_8e7b98072080ee4645da93c607671dac = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5e6b0c6a70a78c01295169018562ee1b = $(`<div id="html_5e6b0c6a70a78c01295169018562ee1b" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#14D6A0;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Kebun Jamur Setia</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Yusuf Nainggolan<br><b>Alamat:</b> Jl. Contoh No. 9, Setia Negara, Setia Negara, Siantar Sitalasari<br><b>Kategori:</b> Pertanian<br><b>Kontak:</b> 0812-0000-1008<br><b>Status:</b> Tidak Aktif<br><b>Koordinat:</b> 2.927600, 99.088200</div></div></div>`)[0];
+                popup_8e7b98072080ee4645da93c607671dac.setContent(html_5e6b0c6a70a78c01295169018562ee1b);
+            
+        
+
+        marker_ed4cf600fbae53e84484c1488ff74cda.bindPopup(popup_8e7b98072080ee4645da93c607671dac)
+        ;
+
+        
+    
+    
+            marker_ed4cf600fbae53e84484c1488ff74cda.bindTooltip(
+                `<div>
+                     Kebun Jamur Setia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_ed4cf600fbae53e84484c1488ff74cda.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ed4cf600fbae53e84484c1488ff74cda.setIcon(div_icon_980bdc36ff66ee565e2390b3f6c653a3);
+            
+    
+            var marker_f0375581876276f4a6a5a26171f887ff = L.marker(
+                [2.9221, 99.0572],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_7308220e43de63d0576cdd27639f0e3e = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#14D6A0;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_c2e90d0e448665a42fb731590a3258a2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_88f1574d60165bdf8f671dd8298b920d = $(`<div id="html_88f1574d60165bdf8f671dd8298b920d" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#14D6A0;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Tani Hidroponik Segar Siantar</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Agus Tambunan<br><b>Alamat:</b> Jl. Contoh No. 8, Simarimbun, Simarimbun, Siantar Marimbun<br><b>Kategori:</b> Pertanian<br><b>Kontak:</b> 0812-0000-1007<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.922100, 99.057200</div></div></div>`)[0];
+                popup_c2e90d0e448665a42fb731590a3258a2.setContent(html_88f1574d60165bdf8f671dd8298b920d);
+            
+        
+
+        marker_f0375581876276f4a6a5a26171f887ff.bindPopup(popup_c2e90d0e448665a42fb731590a3258a2)
+        ;
+
+        
+    
+    
+            marker_f0375581876276f4a6a5a26171f887ff.bindTooltip(
+                `<div>
+                     Tani Hidroponik Segar Siantar
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_f0375581876276f4a6a5a26171f887ff.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f0375581876276f4a6a5a26171f887ff.setIcon(div_icon_7308220e43de63d0576cdd27639f0e3e);
+            
+    
+            var marker_9922bfc791ae33aca08b2204ebb00ecf = L.marker(
+                [2.9446, 99.0659],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_f152497f88d8808ea8e5b8c9f5faf573 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF7A59;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_ba8e0f5f6da070cf75dac4533c385f7d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_22dec69f0a19ff040e017e5a5a0a06a1 = $(`<div id="html_22dec69f0a19ff040e017e5a5a0a06a1" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF7A59;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Ukiran Kayu Batak Sihombing</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Hendra Sihombing<br><b>Alamat:</b> Jl. Contoh No. 7, Sukamaju, Sukamaju, Siantar Selatan<br><b>Kategori:</b> Kerajinan Tangan<br><b>Kontak:</b> 0812-0000-1006<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.944600, 99.065900</div></div></div>`)[0];
+                popup_ba8e0f5f6da070cf75dac4533c385f7d.setContent(html_22dec69f0a19ff040e017e5a5a0a06a1);
+            
+        
+
+        marker_9922bfc791ae33aca08b2204ebb00ecf.bindPopup(popup_ba8e0f5f6da070cf75dac4533c385f7d)
+        ;
+
+        
+    
+    
+            marker_9922bfc791ae33aca08b2204ebb00ecf.bindTooltip(
+                `<div>
+                     Ukiran Kayu Batak Sihombing
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_9922bfc791ae33aca08b2204ebb00ecf.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_9922bfc791ae33aca08b2204ebb00ecf.setIcon(div_icon_f152497f88d8808ea8e5b8c9f5faf573);
+            
+    
+            var marker_02f28a2cbaa5639dbd0043c432564847 = L.marker(
+                [2.9351, 99.0459],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_d86cc7bfa96289d4739c2200ee7e02bd = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF7A59;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_6b467e9c32f3cb6b9e75a5dbf6716eb3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8ad6fb7b6e34c344fb411d51aa6d834f = $(`<div id="html_8ad6fb7b6e34c344fb411d51aa6d834f" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF7A59;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Anyaman Pandan Mak Butet</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Butet Sitorus<br><b>Alamat:</b> Jl. Contoh No. 6, Marihat Jaya, Marihat Jaya, Siantar Marihat<br><b>Kategori:</b> Kerajinan Tangan<br><b>Kontak:</b> 0812-0000-1005<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.935100, 99.045900</div></div></div>`)[0];
+                popup_6b467e9c32f3cb6b9e75a5dbf6716eb3.setContent(html_8ad6fb7b6e34c344fb411d51aa6d834f);
+            
+        
+
+        marker_02f28a2cbaa5639dbd0043c432564847.bindPopup(popup_6b467e9c32f3cb6b9e75a5dbf6716eb3)
+        ;
+
+        
+    
+    
+            marker_02f28a2cbaa5639dbd0043c432564847.bindTooltip(
+                `<div>
+                     Anyaman Pandan Mak Butet
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_02f28a2cbaa5639dbd0043c432564847.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_02f28a2cbaa5639dbd0043c432564847.setIcon(div_icon_d86cc7bfa96289d4739c2200ee7e02bd);
+            
+    
+            var marker_e27c9f2ff3964baa9146a2d8fd815bf9 = L.marker(
+                [2.9683, 99.0666],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_7438f22ec6ff887010332db5d476cdda = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#B44DFF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_17dccfdc436ee13131eae27315dc9fd3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b7c8e956d9e5003f8c30bb35f9cf2614 = $(`<div id="html_b7c8e956d9e5003f8c30bb35f9cf2614" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#B44DFF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Distro Kaos Horas</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Rizky Damanik<br><b>Alamat:</b> Jl. Contoh No. 5, Melayu, Melayu, Siantar Utara<br><b>Kategori:</b> Fashion<br><b>Kontak:</b> 0812-0000-1004<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.968300, 99.066600</div></div></div>`)[0];
+                popup_17dccfdc436ee13131eae27315dc9fd3.setContent(html_b7c8e956d9e5003f8c30bb35f9cf2614);
+            
+        
+
+        marker_e27c9f2ff3964baa9146a2d8fd815bf9.bindPopup(popup_17dccfdc436ee13131eae27315dc9fd3)
+        ;
+
+        
+    
+    
+            marker_e27c9f2ff3964baa9146a2d8fd815bf9.bindTooltip(
+                `<div>
+                     Distro Kaos Horas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e27c9f2ff3964baa9146a2d8fd815bf9.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e27c9f2ff3964baa9146a2d8fd815bf9.setIcon(div_icon_7438f22ec6ff887010332db5d476cdda);
+            
+    
+            var marker_fae43c72405f64aeea605f2f09746ca6 = L.marker(
+                [2.9748, 99.0656],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_808eb20a5895f38f0fd0da7878666543 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#B44DFF;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_e37f5d72a6cc543bb2c7d2d9e492d51d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_737a0b26b2a292c79f8a54fec0b33b7f = $(`<div id="html_737a0b26b2a292c79f8a54fec0b33b7f" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#B44DFF;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Butik Ulos Boru Purba</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Lasma Purba<br><b>Alamat:</b> Jl. Contoh No. 4, Martimbang, Martimbang, Siantar Utara<br><b>Kategori:</b> Fashion<br><b>Kontak:</b> 0812-0000-1003<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.974800, 99.065600</div></div></div>`)[0];
+                popup_e37f5d72a6cc543bb2c7d2d9e492d51d.setContent(html_737a0b26b2a292c79f8a54fec0b33b7f);
+            
+        
+
+        marker_fae43c72405f64aeea605f2f09746ca6.bindPopup(popup_e37f5d72a6cc543bb2c7d2d9e492d51d)
+        ;
+
+        
+    
+    
+            marker_fae43c72405f64aeea605f2f09746ca6.bindTooltip(
+                `<div>
+                     Butik Ulos Boru Purba
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_fae43c72405f64aeea605f2f09746ca6.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fae43c72405f64aeea605f2f09746ca6.setIcon(div_icon_808eb20a5895f38f0fd0da7878666543);
+            
+    
+            var marker_520eebb63f6894f0d19b91c342a07532 = L.marker(
+                [2.9593, 99.0743],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_b5b3589bb88726836e6445859560444d = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF3D8B;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_17679497e763ef2ce773b2b8c87a3c24 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_19b632c222ffde380a46ac8b6b53e296 = $(`<div id="html_19b632c222ffde380a46ac8b6b53e296" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF3D8B;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Roti Panggang Bang Ucok</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Ucok Siregar<br><b>Alamat:</b> Jl. Contoh No. 3, Pardamean, Pardamean, Siantar Timur<br><b>Kategori:</b> Kuliner<br><b>Kontak:</b> 0812-0000-1002<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.959300, 99.074300</div></div></div>`)[0];
+                popup_17679497e763ef2ce773b2b8c87a3c24.setContent(html_19b632c222ffde380a46ac8b6b53e296);
+            
+        
+
+        marker_520eebb63f6894f0d19b91c342a07532.bindPopup(popup_17679497e763ef2ce773b2b8c87a3c24)
+        ;
+
+        
+    
+    
+            marker_520eebb63f6894f0d19b91c342a07532.bindTooltip(
+                `<div>
+                     Roti Panggang Bang Ucok
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_520eebb63f6894f0d19b91c342a07532.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_520eebb63f6894f0d19b91c342a07532.setIcon(div_icon_b5b3589bb88726836e6445859560444d);
+            
+    
+            var marker_1c9ff46d67bdff484e677d591c6a428f = L.marker(
+                [2.9628, 99.0723],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_fddbf910a22f092118ed073d03427a46 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF3D8B;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_974cfac01386c871f4e80fa17b9da59d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_efad65143afa0a0eb9da063b6b28b80c = $(`<div id="html_efad65143afa0a0eb9da063b6b28b80c" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF3D8B;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Kopi Siantar Roastery</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Dimas Pratama<br><b>Alamat:</b> Jl. Contoh No. 2, Asuhan, Asuhan, Siantar Timur<br><b>Kategori:</b> Kuliner<br><b>Kontak:</b> 0812-0000-1001<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.962800, 99.072300</div></div></div>`)[0];
+                popup_974cfac01386c871f4e80fa17b9da59d.setContent(html_efad65143afa0a0eb9da063b6b28b80c);
+            
+        
+
+        marker_1c9ff46d67bdff484e677d591c6a428f.bindPopup(popup_974cfac01386c871f4e80fa17b9da59d)
+        ;
+
+        
+    
+    
+            marker_1c9ff46d67bdff484e677d591c6a428f.bindTooltip(
+                `<div>
+                     Kopi Siantar Roastery
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_1c9ff46d67bdff484e677d591c6a428f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1c9ff46d67bdff484e677d591c6a428f.setIcon(div_icon_fddbf910a22f092118ed073d03427a46);
+            
+    
+            var marker_5285e9e95b75eeb9ad09db4640108857 = L.marker(
+                [2.954, 99.051],
+                {
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+        
+    
+            var div_icon_5275f11ce025cc6601023515c95ef1b0 = L.divIcon({
+  "html": "\u003cdiv style=\u0027background:#FF3D8B;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.5)\u0027\u003e\u003c/div\u003e",
+  "iconSize": [24, 24],
+  "iconAnchor": [12, 24],
+  "className": "empty",
+});
+        
+    
+        var popup_27ae4de4e8e4a236dca04387cc36fd12 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_98541212cf217e8e7411d160b22e396f = $(`<div id="html_98541212cf217e8e7411d160b22e396f" style="width: 100.0%; height: 100.0%;"><div style='font-family:Segoe UI,Arial;min-width:230px'><div style='background:#FF3D8B;color:#fff;padding:7px 10px;font-weight:bold;border-radius:6px 6px 0 0'>Warung Mie Gomak Kak Rosma</div><div style='padding:8px 10px;font-size:12px;line-height:1.55'><b>Pemilik:</b> Rosmaida Simanjuntak<br><b>Alamat:</b> Jl. Contoh No. 1, Proklamasi, Proklamasi, Siantar Barat<br><b>Kategori:</b> Kuliner<br><b>Kontak:</b> 0812-0000-1000<br><b>Status:</b> Aktif<br><b>Koordinat:</b> 2.954000, 99.051000</div></div></div>`)[0];
+                popup_27ae4de4e8e4a236dca04387cc36fd12.setContent(html_98541212cf217e8e7411d160b22e396f);
+            
+        
+
+        marker_5285e9e95b75eeb9ad09db4640108857.bindPopup(popup_27ae4de4e8e4a236dca04387cc36fd12)
+        ;
+
+        
+    
+    
+            marker_5285e9e95b75eeb9ad09db4640108857.bindTooltip(
+                `<div>
+                     Warung Mie Gomak Kak Rosma
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5285e9e95b75eeb9ad09db4640108857.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5285e9e95b75eeb9ad09db4640108857.setIcon(div_icon_5275f11ce025cc6601023515c95ef1b0);
+            
+    
+            map_a8a89df4190152bfe3767669d54c0065.fitBounds(
+                [[2.9221, 99.045], [2.9757, 99.1047]],
+                {}
+            );
+        
+    
+            var layer_control_8fc9ac9123e981e58aa9a1848373f739_layers = {
+                base_layers : {
+                    "Google Maps" : tile_layer_120327d5b76086acc74644d67e59d615,
+                    "Google Satelit" : tile_layer_fa9603e302a955bfbecf81329b7e763b,
+                    "Peta Jalan (CARTO / data OpenStreetMap)" : tile_layer_8920c68d86044dbcb6f3a276f78a9dd9,
+                    "OpenStreetMap Standar" : tile_layer_8c5d99d22e6a54768711b4fb29d9834c,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_8fc9ac9123e981e58aa9a1848373f739 = L.control.layers(
+                layer_control_8fc9ac9123e981e58aa9a1848373f739_layers.base_layers,
+                layer_control_8fc9ac9123e981e58aa9a1848373f739_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_a8a89df4190152bfe3767669d54c0065);
+
+        
+</script>
+</html>
